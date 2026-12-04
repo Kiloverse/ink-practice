@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="粘贴文字、切换字体，生成大字临摹帖。">
+  <title>千千的练字帖</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="fonts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <span class="seal" aria-hidden="true">千</span>
+      <h1>千千的练字帖</h1>
+      <button class="library-link" id="show-library" type="button">我的字帖</button>
+    </div>
+  </header>
+  <main class="frame workspace">
+    <aside class="controls" aria-label="字帖设置">
+      <div class="input-heading">
+        <label for="source">练字文本</label>
+        <button class="text-button" id="example" type="button">填入示例</button>
+      </div>
+      <textarea id="source" rows="8" placeholder="在这里粘贴想临摹的文字…" spellcheck="false"></textarea>
+      <form class="save-form" id="save-form">
+        <label for="title">字帖标题</label>
+        <div class="save-fields">
+          <input id="title" type="text" maxlength="100" placeholder="例如：山居秋暝">
+          <button class="primary-button" id="save" type="submit">保存</button>
+        </div>
+        <p id="save-status" class="notice" role="status"></p>
+      </form>
+      <div class="setting">
+        <label for="font">字体</label>
+        <div class="select-wrap"><select id="font"></select></div>
+      </div>
+      <div class="setting">
+        <div class="input-heading">
+          <label for="size">字号</label>
+          <output id="size-value" for="size"></output>
+        </div>
+        <input id="size" type="range" min="32" max="112" step="4" value="64">
+      </div>
+    </aside>
+    <section class="sheet" aria-labelledby="sheet-heading">
+      <div class="sheet-bar">
+        <h2 id="sheet-heading">临摹预览</h2>
+        <button class="text-button" id="print" type="button">打印字帖</button>
+      </div>
+      <p class="font-status" id="font-status" role="status" hidden></p>
+      <div class="paper">
+        <p id="practice" class="practice"></p>
+        <p id="empty" class="empty" hidden>粘贴文字后，字帖会在这里显示。</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="library" aria-labelledby="library-heading">
+    <div class="library-header">
+      <h2 id="library-heading">我的字帖</h2>
+      <form method="dialog"><button class="text-button">关闭</button></form>
+    </div>
+    <label for="library-search">搜索标题</label>
+    <input id="library-search" type="search" placeholder="输入关键词">
+    <ul id="library-list"></ul>
+    <p class="notice" id="library-empty"></p>
+  </dialog>
+</body>
+</html>
