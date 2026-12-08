@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="粘贴文字、切换字体，生成大字临摹帖。">
+  <title>千墨斋 · 临摹字帖</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="fonts.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="appearance.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <span class="seal" aria-hidden="true">千</span>
+      <h1>千墨斋 · 临摹字帖</h1>
+      <div class="header-actions">
+        <label class="theme-menu">配色
+          <select id="theme">
+            <option value="paper">宣纸朱印</option>
+            <option value="celadon">松烟青瓷</option>
+            <option value="rouge">绛封旧笺</option>
+            <option value="indigo">靛青笺</option>
+          </select>
+        </label>
+        <button id="show-appearance" class="outline-button" type="button">网页字体</button>
+        <a id="show-library" class="primary-button" href="#library">我的字帖</a>
+      </div>
+    </div>
+  </header>
+  <main id="practice-page" class="frame workspace">
+    <aside class="controls" aria-label="字帖设置">
+      <div class="input-heading">
+        <label for="source">练字文本</label>
+        <button class="text-button" id="example" type="button">填入示例</button>
+      </div>
+      <textarea id="source" rows="8" placeholder="在这里粘贴想临摹的文字…" spellcheck="false"></textarea>
+      <form class="save-form" id="save-form">
+        <label for="title">字帖标题</label>
+        <div class="save-fields">
+          <input id="title" type="text" maxlength="100" placeholder="例如：山居秋暝">
+          <button class="primary-button" id="save" type="submit">保存</button>
+        </div>
+        <p id="save-status" class="notice" role="status"></p>
+      </form>
+      <div class="setting">
+        <label for="font">临摹字体</label>
+        <div class="select-wrap"><select id="font"></select></div>
+      </div>
+      <div class="setting">
+        <div class="input-heading">
+          <label for="size">字号</label>
+          <output id="size-value" for="size"></output>
+        </div>
+        <input id="size" type="range" min="32" max="112" step="4" value="64">
+      </div>
+    </aside>
+    <section class="sheet" aria-labelledby="sheet-heading">
+      <div class="sheet-bar">
+        <h2 id="sheet-heading">临摹预览</h2>
+        <div class="sheet-actions">
+          <button class="outline-button" id="focus" type="button" aria-pressed="false">专注临摹</button>
+          <label class="print-size" for="print-size">
+            打印字号
+            <input id="print-size" type="number" min="12" max="144" step="1" inputmode="numeric"
+                   placeholder="自动" title="12–144 pt，留空跟随预览字号">
+            pt
+          </label>
+          <button class="text-button" id="print" type="button">打印字帖</button>
+        </div>
+      </div>
+      <p class="font-status" id="font-status" role="status" hidden></p>
+      <div class="paper">
+        <p id="practice" class="practice"></p>
+        <p id="empty" class="empty" hidden>粘贴文字后，字帖会在这里显示。</p>
+      </div>
+    </section>
+  </main>
+  <main id="library" class="frame library-page" aria-labelledby="library-heading" hidden>
+    <div class="library-header">
+      <h2 id="library-heading" tabindex="-1">我的字帖</h2>
+      <a class="outline-button" href="#">返回临摹</a>
+    </div>
+    <label for="library-search">搜索标题</label>
+    <input id="library-search" type="search" placeholder="输入关键词">
+    <div class="library-controls">
+      <label>显示
+        <select id="library-filter">
+          <option value="all">全部字帖</option>
+          <option value="recent">最近练习</option>
+          <option value="favorites">收藏</option>
+        </select>
+      </label>
+      <div class="library-actions">
+        <button class="outline-button" id="library-import" type="button">导入字帖库</button>
+        <button class="outline-button" id="library-export" type="button">导出字帖库</button>
+        <input id="library-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <p class="notice" id="library-status" role="status"></p>
+    <ul id="library-list"></ul>
+    <p class="notice" id="library-empty"></p>
+  </main>
+  <dialog id="appearance" aria-labelledby="appearance-heading">
+    <div class="library-header">
+      <h2 id="appearance-heading">网页字体</h2>
+      <form method="dialog"><button class="text-button">关闭</button></form>
+    </div>
+    <p class="notice">应用于标题、文字和按钮。字帖字体在临摹设置里选择。</p>
+    <div id="practice-font-options" hidden>
+      <label for="interface-practice-font">临摹字体库</label>
+      <select id="interface-practice-font">
+        <option value="">选择字体</option>
+      </select>
+    </div>
+    <div class="appearance-actions">
+      <button id="list-fonts" class="outline-button" type="button">浏览本机字体</button>
+      <button id="choose-font" class="outline-button" type="button">选择字体文件</button>
+      <button id="reset-font" class="text-button" type="button">恢复系统字体</button>
+      <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>
+    </div>
+    <div id="local-font-options" hidden>
+      <label for="local-font-search">搜索字体</label>
+      <input id="local-font-search" type="search" placeholder="输入字体名称">
+      <label for="local-font">本机字体</label>
+      <select id="local-font"></select>
+      <button id="apply-local-font" class="primary-button" type="button">应用字体</button>
+    </div>
+    <p class="notice" id="appearance-status" role="status"></p>
+  </dialog>
+</body>
+</html>
